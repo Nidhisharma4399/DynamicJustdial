@@ -7,16 +7,12 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Box,
   Typography,
-  TextField,
-  InputAdornment,
   Button,
   Card,
   CardMedia,
   CardContent,
   Grid,
-  Avatar,
   Container,
-  IconButton,
   Rating,
   Badge,
 } from "@mui/material";
@@ -31,9 +27,6 @@ import WorkIcon from "@mui/icons-material/Work";
 import MovieIcon from "@mui/icons-material/Movie";
 import SpaIcon from "@mui/icons-material/Spa";
 import BuildIcon from "@mui/icons-material/Build";
-import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
-import HomeWorkIcon from "@mui/icons-material/HomeWork";
-import PaymentIcon from "@mui/icons-material/Payment";
 import Footer from "./Footer";
 import FloatingIcon from "./FloatingIcon";
 import Header from "./Header";
@@ -44,8 +37,6 @@ import { BaseUrl } from "../../library/helper";
 const RecentActivitySection = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [categories, setCategories] = useState([]); 
-
-
 
 const categoryRoutes = {
   "Restaurants": "/RestroList",
@@ -61,7 +52,7 @@ const categoryRoutes = {
 };
 
 
-  // 🔹 fetch categories from Strapi
+  // fetch categories from Strapi
   useEffect(() => {
     axios
       .get(`${BaseUrl}/api/bussinesscategories`)
