@@ -18,6 +18,7 @@ import {
   ArrowDropDown
 } from "@mui/icons-material";
 import LoginPage from "./LoginPage";
+import LanguageDropdown from "./LocaleDropdown";
 
 export default function Header() {
   const [langAnchor, setLangAnchor] = useState(null);
@@ -53,33 +54,7 @@ export default function Header() {
           <Box sx={{ flexGrow: 1 }} />
 
           {/* Language Dropdown */}
-          <Button
-            onClick={handleLangOpen}
-            endIcon={<ArrowDropDown />}
-            startIcon={<Translate />}
-            sx={{ textTransform: "none", color: "primary.main" }}
-          >
-            En
-          </Button>
-          <Menu 
-            anchorEl={langAnchor} 
-            open={Boolean(langAnchor)} 
-            onClose={handleLangClose}
-            anchorOrigin={{
-              vertical: 'bottom',
-              horizontal: 'right',
-            }}
-            transformOrigin={{
-              vertical: 'top',
-              horizontal: 'right',
-            }}
-          >
-            <MenuItem onClick={handleLangClose}>Hindi - H</MenuItem>
-            <MenuItem onClick={handleLangClose}>English - E</MenuItem>
-            <MenuItem onClick={handleLangClose}>ગુજરાતી - GU</MenuItem>
-            <MenuItem onClick={handleLangClose}>ಕರ್ನಾಟಕ - KN</MenuItem>
-            <MenuItem onClick={handleLangClose}>தமிழ் - TM</MenuItem>
-          </Menu>
+        <LanguageDropdown />
 
           {/* Right Links */}
           <Button sx={{ textTransform: "none", color: "#000" }}>

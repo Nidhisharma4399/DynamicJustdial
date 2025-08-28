@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import '../src/index.css'
+import App from '../src/App.jsx'
 import RestroFoodOptions from './components/RestroFoodOptions.jsx'
 import RestroList from './components/RestroList.jsx'
 import Restaurantlisting from './components/Restaurantlisting.jsx'
@@ -15,6 +15,7 @@ import HomeDecorPage from './components/HomeDecor.jsx'
 import CaterersPage from './components/Caterer.jsx'
 import CatererOptions from './components/Caterer.jsx'
 import WeddingPlanningPage from './components/WeddingPlanningPage.jsx'
+import LanguageDropdown from './components/LocaleDropdown.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -25,9 +26,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/RestroFoodOptions" element={<RestroFoodOptions />} />
         <Route path="/Restaurantlisting" element={<Restaurantlisting />} />
         <Route path="/Hotellisting" element={<HotelListing />}/>
-        <Route path="/RajasthaniRestaurant" element={<PureVegRestro />} />
-        <Route path="/RestroList/:id" element={<RestroFoodOptions />} />
-        <Route path="/RestroList/:id/:id" element={<RestroFoodOptions />} />
+        <Route path="/RajasthaniRestaurant" element={<PureVegRestro />} /> 
         <Route path="/BeautySpa" element={<BeautySpa />} /> 
         <Route path="/BeautyParlour1" element={<BeautyParlour1 />} /> {/* Add this route */}
         <Route path='/HomeDecorPage' element={<HomeDecorPage/>} />

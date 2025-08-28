@@ -4,7 +4,7 @@
   "info": {
     "singularName": "citybussinessdetail",
     "pluralName": "citybussinessdetails",
-    "displayName": "citybussinessdetail"
+    "displayName": "CityBussinessDetail"
   },
   "options": {
     "draftAndPublish": true

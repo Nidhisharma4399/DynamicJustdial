@@ -39,14 +39,32 @@ import FloatingIcon from "./FloatingIcon";
 import Header from "./Header";
 import SearchBusiness from "./SearchBussiness";
 import axios from "axios";
+import { BaseUrl } from "../../library/helper";
 
 const RecentActivitySection = () => {
   const [visibleCount, setVisibleCount] = useState(3);
+  const [categories, setCategories] = useState([]); 
+
+
+
+const categoryRoutes = {
+  "Restaurants": "/RestroList",
+  "Food Options": "/RestroFoodOptions",
+  "Restaurant Listing": "/Restaurantlisting",
+  "Hotel Listing": "/Hotellisting",
+  "Rajasthani Restaurant": "/RajasthaniRestaurant",
+  "Beauty Spa": "/BeautySpa",
+  "Beauty Parlour": "/BeautyParlour1",
+  "Home Decor": "/HomeDecorPage",
+  "Caterer": "/caterer",
+  "Wedding Planning": "/WeddingPlanning",
+};
+
 
   // 🔹 fetch categories from Strapi
   useEffect(() => {
     axios
-      .get("http://localhost:1337/api/bussinesscategories")
+      .get(`${BaseUrl}/api/bussinesscategories`)
       .then((res) => {
         const data = res?.data?.data || [];
         const formatted = data.map((item) => ({
@@ -98,7 +116,7 @@ const RecentActivitySection = () => {
       </Typography>
       <Grid container spacing={3}>
         {activities.slice(0, visibleCount).map((activity, index) => (
-          <Grid item xs={12} md={4} key={index}>
+          <Grid key={index}>
             <Card sx={{ height: "100%", borderRadius: 2, boxShadow: 1 }}>
               <CardMedia
                 component="img"
@@ -685,17 +703,17 @@ export default function Homepage() {
         </Box>
 
         {/* Categories */}
-        <Grid
+       <Grid
           container
           justifyContent="center"
           sx={{
             display: "grid",
             gridTemplateColumns: "repeat(10, 1fr)", // 10 items per row
-            gap: 2, // spacing between items
+            gap: 2,
           }}
         >
-          {categories.map((cat) => (
-            <Box key={cat.id} textAlign="center">
+          {categories.map((cat, index) => (
+            <Grid key={cat.id || index} textAlign="center">
               {cat.route ? (
                 <Link
                   to={cat.route}
@@ -789,24 +807,25 @@ export default function Homepage() {
                   </Typography>
                 </Box>
               )}
-            </Box>
+            </Grid>
           ))}
         </Grid>
+
 
 
         {/* Service Sections */}
         <Container sx={{ py: 4, mb: 4 }}>
           <Grid container spacing={7}>
-            <Grid item xs={12} md={6}>
+            <Grid >
               <ServiceSection title="Wedding Requisites" data={WeddingRequisites} onItemClick={handleServiceItemClick} />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid >
               <ServiceSection title="Beauty & Spa" data={beautySpa} onItemClick={handleServiceItemClick} />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid >
               <ServiceSection title="Repairs & Services" data={repairsServices} onItemClick={handleServiceItemClick} />
             </Grid>
-            <Grid item xs={12} md={6}>
+            <Grid>
               <ServiceSection title="Daily Needs" data={dailyNeeds} onItemClick={handleServiceItemClick} />
             </Grid>
           </Grid>
@@ -816,7 +835,7 @@ export default function Homepage() {
         <Box sx={{ border: "1px solid #ddd", borderRadius: "10px", overflow: "hidden", mb: 3 }}>
           <Box sx={{ p: 3, borderBottom: "1px solid #eee" }}>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={12} sm={3} md={3}>
+              <Grid >
                 <Typography variant="h6" sx={{ mb: 1, display: "flex", alignItems: "center" }}>
                   Bills & Recharge{" "}
                   <img src="https://akam.cdn.jdmagicbox.com/images/icontent/newwap/web2022/bharat_billpay_Newlogo.svg" alt="icon" style={{ height: 18, marginLeft: 6 }} />
@@ -828,10 +847,10 @@ export default function Homepage() {
                   Explore More
                 </Button>
               </Grid>
-              <Grid item xs={12} sm={9} md={9}>
+              <Grid >
                 <Grid container spacing={2}>
                   {billsRecharge.map((item, i) => (
-                    <Grid key={i} item xs={4} sm={2} md={2} textAlign="center">
+                    <Grid key={i} textAlign="center">
                       <Box
                         sx={{
                           border: "1px solid #eee",
@@ -858,7 +877,7 @@ export default function Homepage() {
           </Box>
           <Box sx={{ p: 3 }}>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={12} sm={3} md={3}>
+              <Grid >
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   Travel Bookings
                 </Typography>
@@ -869,10 +888,10 @@ export default function Homepage() {
                   Explore More
                 </Button>
               </Grid>
-              <Grid item xs={12} sm={9} md={9}>
+              <Grid >
                 <Grid container spacing={2}>
                   {travelBookings.map((item, i) => (
-                    <Grid key={i} item xs={4} sm={2} md={2} textAlign="center">
+                    <Grid key={i}  textAlign="center">
                       <Box
                         sx={{
                           border: "1px solid #eee",
@@ -962,7 +981,7 @@ export default function Homepage() {
         </Typography>
         <Grid container spacing={2}>
           {movies.map((movie, index) => (
-            <Grid item xs={12} sm={6} md={3} key={index}>
+            <Grid key={index}>
               <Card sx={{ borderRadius: 2 }}>
                 <CardMedia component="img" height="220" image={movie.img} />
                 <CardContent>

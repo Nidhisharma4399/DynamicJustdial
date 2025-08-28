@@ -4,7 +4,7 @@
   "info": {
     "singularName": "countrybussinessdetail",
     "pluralName": "countrybussinessdetails",
-    "displayName": "countrybussinessdetail"
+    "displayName": "CountryBussinessDetail"
   },
   "options": {
     "draftAndPublish": true

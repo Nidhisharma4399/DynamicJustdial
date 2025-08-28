@@ -4,7 +4,7 @@
   "info": {
     "singularName": "state",
     "pluralName": "states",
-    "displayName": "state"
+    "displayName": "State"
   },
   "options": {
     "draftAndPublish": true

@@ -514,25 +514,56 @@ export interface ApiBussinesscategoryBussinesscategory
   extends Struct.CollectionTypeSchema {
   collectionName: 'bussinesscategories';
   info: {
-    displayName: 'bussinesscategory';
+    displayName: 'BussinessCategory';
     pluralName: 'bussinesscategories';
     singularName: 'bussinesscategory';
   };
   options: {
     draftAndPublish: true;
   };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
   attributes: {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    imgurl: Schema.Attribute.String & Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    imgurl: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    isfeatured: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::bussinesscategory.bussinesscategory'
-    > &
-      Schema.Attribute.Private;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
+    >;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    orderno: Schema.Attribute.BigInteger &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -544,7 +575,7 @@ export interface ApiBussinessdetailBussinessdetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'bussinessdetails';
   info: {
-    displayName: 'bussinessdetail';
+    displayName: 'BussinessDetail';
     pluralName: 'bussinessdetails';
     singularName: 'bussinessdetail';
   };
@@ -582,7 +613,7 @@ export interface ApiBussinesslistingBussinesslisting
   extends Struct.CollectionTypeSchema {
   collectionName: 'bussinesslistings';
   info: {
-    displayName: 'bussinesslisting';
+    displayName: 'BussinessListing';
     pluralName: 'bussinesslistings';
     singularName: 'bussinesslisting';
   };
@@ -611,7 +642,7 @@ export interface ApiBussinessphotoBussinessphoto
   extends Struct.CollectionTypeSchema {
   collectionName: 'bussinessphotos';
   info: {
-    displayName: 'bussinessphoto';
+    displayName: 'BussinessPhoto';
     pluralName: 'bussinessphotos';
     singularName: 'bussinessphoto';
   };
@@ -644,7 +675,7 @@ export interface ApiBussinesstimingBussinesstiming
   extends Struct.CollectionTypeSchema {
   collectionName: 'bussinesstimings';
   info: {
-    displayName: 'bussinesstiming';
+    displayName: 'BussinessTiming';
     pluralName: 'bussinesstimings';
     singularName: 'bussinesstiming';
   };
@@ -703,7 +734,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
 export interface ApiCityCity extends Struct.CollectionTypeSchema {
   collectionName: 'cities';
   info: {
-    displayName: 'city';
+    displayName: 'City';
     pluralName: 'cities';
     singularName: 'city';
   };
@@ -731,7 +762,7 @@ export interface ApiCitybussinessdetailCitybussinessdetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'citybussinessdetails';
   info: {
-    displayName: 'citybussinessdetail';
+    displayName: 'CityBussinessDetail';
     pluralName: 'citybussinessdetails';
     singularName: 'citybussinessdetail';
   };
@@ -765,7 +796,7 @@ export interface ApiCitycategorybussinessdetailCitycategorybussinessdetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'citycategorybussinessdetails';
   info: {
-    displayName: 'citycategorybussinessdetail';
+    displayName: 'CityCategoryBussinessDetail';
     pluralName: 'citycategorybussinessdetails';
     singularName: 'citycategorybussinessdetail';
   };
@@ -792,7 +823,7 @@ export interface ApiCitycategorybussinessdetailCitycategorybussinessdetail
 export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   collectionName: 'countries';
   info: {
-    displayName: 'country';
+    displayName: 'Country';
     pluralName: 'countries';
     singularName: 'country';
   };
@@ -822,7 +853,7 @@ export interface ApiCountrybussinessdetailCountrybussinessdetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'countrybussinessdetails';
   info: {
-    displayName: 'countrybussinessdetail';
+    displayName: 'CountryBussinessDetail';
     pluralName: 'countrybussinessdetails';
     singularName: 'countrybussinessdetail';
   };
@@ -884,41 +915,10 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   };
 }
 
-export interface ApiLanguageLanguage extends Struct.CollectionTypeSchema {
-  collectionName: 'languages';
-  info: {
-    displayName: 'language';
-    pluralName: 'languages';
-    singularName: 'language';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  pluginOptions: {
-    i18n: {
-      localized: true;
-    };
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::language.language'
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiReviewReview extends Struct.CollectionTypeSchema {
   collectionName: 'reviews';
   info: {
-    displayName: 'review ';
+    displayName: 'Review ';
     pluralName: 'reviews';
     singularName: 'review';
   };
@@ -956,7 +956,7 @@ export interface ApiReviewReview extends Struct.CollectionTypeSchema {
 export interface ApiStateState extends Struct.CollectionTypeSchema {
   collectionName: 'states';
   info: {
-    displayName: 'state';
+    displayName: 'State';
     pluralName: 'states';
     singularName: 'state';
   };
@@ -984,7 +984,7 @@ export interface ApiStatebussinessdetailStatebussinessdetail
   extends Struct.CollectionTypeSchema {
   collectionName: 'statebussinessdetails';
   info: {
-    displayName: 'statebussinessdetail';
+    displayName: 'StateBussinessDetail';
     pluralName: 'statebussinessdetails';
     singularName: 'statebussinessdetail';
   };
@@ -1542,7 +1542,6 @@ declare module '@strapi/strapi' {
       'api::country.country': ApiCountryCountry;
       'api::countrybussinessdetail.countrybussinessdetail': ApiCountrybussinessdetailCountrybussinessdetail;
       'api::global.global': ApiGlobalGlobal;
-      'api::language.language': ApiLanguageLanguage;
       'api::review.review': ApiReviewReview;
       'api::state.state': ApiStateState;
       'api::statebussinessdetail.statebussinessdetail': ApiStatebussinessdetailStatebussinessdetail;

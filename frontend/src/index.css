@@ -1,0 +1,9 @@
+/* Remove slick-carousel font dependency */
+.slick-prev:before,
+.slick-next:before {
+  font-family: "Arial", sans-serif !important;
+  color: black; /* change arrow color if needed */
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.75;
+}
